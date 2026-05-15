@@ -1,0 +1,31 @@
+STAGE 1 -- Data Loading Summary
+
+[rec1_main]
+  bees_raw               362
+  bees_kept              362
+  bees_dropped           0
+  drop_pct               0.0
+  frames_min             189
+  frames_max             3000
+  frames_mean            2782.3
+  frames_median          2920
+  duration_min_s         18.9
+  duration_max_s         300.0
+  x_range                (50, 2520)
+  y_range                (104, 2520)
+  orient_range_deg       (0, 360)
+
+[rec2_ood]
+  bees_raw               514
+  bees_kept              514
+  bees_dropped           0
+  drop_pct               0.0
+  frames_min             603
+  frames_max             3000
+  frames_mean            2949.4
+  frames_median          2984
+  duration_min_s         60.3
+  duration_max_s         300.0
+  x_range                (25, 2084)
+  y_range                (905, 2965)
+  orient_range_deg       (0, 360)

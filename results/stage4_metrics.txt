@@ -1,0 +1,28 @@
+STAGE 4 -- Clustering Consistency Metrics
+=======================================================
+
+Interpretation note:
+  ARI and NMI measure agreement between unsupervised cluster
+  assignments and rule-based pseudo-labels. They do NOT measure
+  biological ground-truth accuracy.
+
+[rec1] K-means
+  ARI       : -0.0039
+  NMI       : 0.0104
+  Silhouette: 0.4368
+
+[rec2] K-means
+  ARI       : -0.0023
+  NMI       : 0.0020
+  Silhouette: 0.3798
+
+[rec1] GMM
+  ARI       : -0.0079
+  NMI       : 0.0070
+  Silhouette: 0.3659
+
+[rec2] GMM
+  ARI       : -0.0030
+  NMI       : 0.0015
+  Silhouette: 0.2862
+

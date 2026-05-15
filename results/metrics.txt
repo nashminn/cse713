@@ -1,0 +1,75 @@
+BeeDance - Final Pipeline Metrics Summary
+============================================================
+
+STAGE 2 - Feature Extraction (rec1)
+----------------------------------------
+  mean_speed            : mean=2.3379  std=1.2219
+  std_speed             : mean=2.4186  std=1.1378
+  mean_dir_change       : mean=1.3402  std=0.3096
+  std_dir_change        : mean=0.9626  std=0.0682
+  mean_curvature        : mean=0.8653  std=0.4056
+  std_curvature         : mean=0.8362  std=0.1600
+  frac_stationary       : mean=0.5576  std=0.2254
+
+STAGE 3 - Pseudo-label Distribution
+----------------------------------------
+  [rec1]
+    waggle_like           :    7  (1.9%)
+    loop                  :    0  (0.0%)
+    unstructured_other    :  355  (98.1%)
+  [rec2]
+    waggle_like           :    1  (0.2%)
+    loop                  :    0  (0.0%)
+    unstructured_other    :  513  (99.8%)
+
+STAGE 4 - Clustering Consistency (vs rule pseudo-labels)
+----------------------------------------
+  Note: ARI/NMI measure pseudo-label consistency, NOT biological accuracy.
+
+  [rec1] K-means
+    ARI       : -0.0039
+    NMI       : 0.0104
+    Silhouette: 0.4368
+
+  [rec2] K-means
+    ARI       : -0.0023
+    NMI       : 0.0020
+    Silhouette: 0.3798
+
+  [rec1] GMM
+    ARI       : -0.0079
+    NMI       : 0.0070
+    Silhouette: 0.3659
+
+  [rec2] GMM
+    ARI       : -0.0030
+    NMI       : 0.0015
+    Silhouette: 0.2862
+
+STAGE 5 - OOD Distribution Divergence (rec1 vs rec2)
+----------------------------------------
+  Feature                     PSI      JSD      Shift
+  mean_speed               1.9341   0.1135      MAJOR
+  std_speed                2.3317   0.1409      MAJOR
+  mean_dir_change          0.1475   0.0067   MODERATE
+  std_dir_change           0.1298   0.0066   MODERATE
+  mean_curvature           0.4334   0.0404      MAJOR
+  std_curvature            0.8948   0.0496      MAJOR
+  frac_stationary          0.7217   0.0705      MAJOR
+
+STAGE 5 - Threshold Sensitivity (rec1)
+----------------------------------------
+    Strictness  waggle_like   loop
+          -20%          136     43
+          -10%           55      1
+           +0%            7      0
+          +10%            0      0
+          +20%            0      0
+
+INTERPRETATION NOTE
+----------------------------------------
+  All rule labels are pseudo-labels, not expert-verified annotations.
+  Cluster metrics measure internal consistency, not biological accuracy.
+  'waggle_like' = candidate, not confirmed waggle dance.
+  'loop' = 0 bees detected under current rules.
+  'unstructured_other' = no dominant detected structure.
